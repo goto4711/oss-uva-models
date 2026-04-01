@@ -1,0 +1,213 @@
+UvA LLM Proxy — Test & Investigation
+Base URL : https://llmproxy.uva.nl
+API Key  : sk-ZO4em*****************
+
+============================================================
+  1. Health Check
+============================================================
+{
+  "status": "connected",
+  "db": "connected",
+  "cache": null,
+  "litellm_version": "1.80.7",
+  "success_callbacks": [
+    "sync_deployment_callback_on_success",
+    "_PROXY_VirtualKeyModelMaxBudgetLimiter",
+    "_ProxyDBLogger",
+    "_PROXY_MaxBudgetLimiter",
+    "_PROXY_MaxParallelRequestsHandler_v3",
+    "_PROXY_CacheControlCheck",
+    "ResponsesIDSecurity",
+    "_PROXY_LiteLLMManagedFiles",
+    "ServiceLogging"
+  ],
+  "use_aiohttp_transport": true,
+  "license": {
+    "has_license": true,
+    "expiration_date": "2026-10-13"
+  },
+  "last_updated": "2026-04-01T15:02:15.657663"
+}
+
+============================================================
+  2. Available Models
+============================================================
+  • Qwen-2.5-VL
+  • mistral-small-3.2
+  • gpt-oss-120b
+  • default-image
+
+  Total: 4 model(s)
+
+============================================================
+  3. Model Group Info
+============================================================
+  Group: Qwen-2.5-VL
+    Providers: []
+    Max tokens: None
+
+  Group: mistral-small-3.2
+    Providers: []
+    Max tokens: None
+
+  Group: gpt-oss-120b
+    Providers: []
+    Max tokens: None
+
+  Group: default-image
+    Providers: []
+    Max tokens: None
+
+
+============================================================
+  4. Chat Completion  [Qwen-2.5-VL]
+============================================================
+  Prompt   : Say hello in one sentence.
+  Response : Hello! How can I assist you today?
+  Tokens   : prompt=25  completion=10  total=35
+  Latency  : 0.82s
+
+============================================================
+  5. Streaming Chat  [Qwen-2.5-VL]
+============================================================
+  Prompt: Count from 1 to 5.
+  Stream: Counting from 1 to 5:
+
+1, 2, 3, 4, 5
+
+**Final Answer: ⬛{1, 2, 3, 4, 5}**
+  Latency: 1.04s
+
+============================================================
+  6. Multi-turn Conversation  [Qwen-2.5-VL]
+============================================================
+  User : What is the capital of France?
+  Bot  : The capital of France is **Paris**.
+
+  User : And what language do they speak there?
+  Bot  : The primary language spoken in Paris, as well as throughout France, is **French**. However, given Paris's status as a large, cosmopolitan city, many other languages are also spoken, including English, Arabic, Spanish, Portuguese, and others, reflecting the city's diverse population.
+
+
+============================================================
+  7. Token Counter  [Qwen-2.5-VL]
+============================================================
+  Text  : The quick brown fox jumps over the lazy dog.
+  Tokens: 17
+
+============================================================
+  8. Embeddings
+============================================================
+  No obvious embedding model found — trying 'text-embedding-ada-002'
+  (skipped — 401 Client Error: Unauthorized for url: https://llmproxy.uva.nl/v1/embeddings)
+
+============================================================
+  9. Latency Benchmark
+============================================================
+  Qwen-2.5-VL                              0.86s  →  'Yes.'
+  mistral-small-3.2                        0.72s  →  'yes.'
+  gpt-oss-120b                             1.26s  →  ''
+
+  Fastest: mistral-small-3.2 (0.72s)
+
+============================================================
+  10. Investigate [gpt-oss-120b]
+============================================================
+
+  --- Non-streaming ---
+  HTTP status : 200
+{
+    "id": "chatcmpl-8220a1cd1c8080cc",
+    "created": 1775055743,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "choices": [
+        {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+                "content": "Hello! \ud83d\udc4b How can I assist you today?",
+                "role": "assistant"
+            }
+        }
+    ],
+    "usage": {
+        "completion_tokens": 39,
+        "prompt_tokens": 70,
+        "total_tokens": 109
+    },
+    "surf": {
+        "gpu_power": 215.98723632874194,
+        "compute_time_s": 0.351274
+    }
+}
+
+  --- Streaming ---
+  HTTP status : 200
+  Chunks:
+    {'content': 'Hello', 'role': 'assistant'}
+    {'content': '!'}
+    {'content': ' '}
+    {'content': '👋'}
+    {'content': ' How'}
+    {'content': ' can'}
+    {'content': ' I'}
+    {'content': ' assist'}
+    {'content': ' you'}
+    {'content': ' today'}
+    {'content': '?'}
+    {}
+  Assembled  : 'Hello! 👋 How can I assist you today?'
+
+============================================================
+  11. Key Info & Spend
+============================================================
+{
+  "key": "85765d4fbff13a836c4ae0085d10a529d3cfdaa8d039a9328de43a76c05c5bfc",
+  "info": {
+    "key_name": "sk-...wneQ",
+    "key_alias": "FGW_ILLC_Tobias_Blanke_9531",
+    "soft_budget_cooldown": false,
+    "spend": 0.0,
+    "expires": "2026-07-31T00:00:00+00:00",
+    "models": [
+      "Qwen-2.5-VL",
+      "mistral-small-3.2",
+      "gpt-oss-120b",
+      "default-image"
+    ],
+    "aliases": {},
+    "config": {},
+    "user_id": null,
+    "team_id": null,
+    "permissions": {},
+    "max_parallel_requests": null,
+    "metadata": {},
+    "blocked": null,
+    "tpm_limit": null,
+    "rpm_limit": null,
+    "max_budget": null,
+    "budget_duration": null,
+    "budget_reset_at": null,
+    "allowed_cache_controls": [],
+    "allowed_routes": [],
+    "model_spend": {},
+    "model_max_budget": {},
+    "budget_id": null,
+    "organization_id": null,
+    "object_permission_id": null,
+    "created_at": "2026-04-01T14:24:09.807000+00:00",
+    "created_by": "default_user_id",
+    "updated_at": "2026-04-01T15:02:24.550000+00:00",
+    "updated_by": "default_user_id",
+    "rotation_count": 0,
+    "auto_rotate": false,
+    "rotation_interval": null,
+    "last_rotation_at": null,
+    "key_rotation_at": null,
+    "litellm_budget_table": null,
+    "litellm_organization_table": null,
+    "object_permission": null
+  }
+}
+
+✓ Done.

@@ -1,0 +1,125 @@
+UvA LLM Proxy — Test & Investigation
+Base URL : https://llmproxy.uva.nl
+API Key  : sk-ZO4em*****************
+
+============================================================
+  1. Health Check
+============================================================
+{
+  "status": "connected",
+  "db": "connected",
+  "cache": null,
+  "litellm_version": "1.80.7",
+  "success_callbacks": [
+    "sync_deployment_callback_on_success",
+    "_PROXY_VirtualKeyModelMaxBudgetLimiter",
+    "_ProxyDBLogger",
+    "_PROXY_MaxBudgetLimiter",
+    "_PROXY_MaxParallelRequestsHandler_v3",
+    "_PROXY_CacheControlCheck",
+    "ResponsesIDSecurity",
+    "_PROXY_LiteLLMManagedFiles",
+    "ServiceLogging"
+  ],
+  "use_aiohttp_transport": true,
+  "license": {
+    "has_license": true,
+    "expiration_date": "2026-10-13"
+  },
+  "last_updated": "2026-04-01T15:12:06.626899"
+}
+
+============================================================
+  2. Available Models
+============================================================
+  • Qwen-2.5-VL
+  • mistral-small-3.2
+  • gpt-oss-120b
+  • default-image
+
+  Total: 4 model(s)
+
+============================================================
+  3. Model Group Info
+============================================================
+  Group: Qwen-2.5-VL
+    Providers: []
+    Max tokens: None
+
+  Group: mistral-small-3.2
+    Providers: []
+    Max tokens: None
+
+  Group: gpt-oss-120b
+    Providers: []
+    Max tokens: None
+
+  Group: default-image
+    Providers: []
+    Max tokens: None
+
+
+============================================================
+  4. Chat Completion  [Qwen-2.5-VL]
+============================================================
+  Prompt   : Say hello in one sentence.
+  Response : Hello!
+  Tokens   : prompt=25  completion=3  total=28
+  Latency  : 0.58s
+  GPU power   : 269.06 W
+  Compute time: 0.065 s
+
+============================================================
+  5. Streaming Chat  [Qwen-2.5-VL]
+============================================================
+  Prompt: Count from 1 to 5.
+  Response : Sure! Here is the count from 1 to 5:
+
+**1, 2, 3, 4, 5**
+
+If you need anything else, feel free to ask! 😊
+  Latency: 1.07s
+
+============================================================
+  6. Multi-turn Conversation  [Qwen-2.5-VL]
+============================================================
+  User : What is the capital of France?
+  Bot  : The capital of France is **Paris**.
+
+  User : And what language do they speak there?
+  Bot  : The primary language spoken in **Paris, France**, is **French**. French is the official language of France and is spoken by the vast majority of the population in Paris and throughout the country. Additionally, in a cosmopolitan city like Paris, you'll often hear other languages as well, especially due to its diverse population and international visitors. Languages such as English, Arabic, Spanish, and others may
+
+
+============================================================
+  7. Token Counter  [Qwen-2.5-VL]
+============================================================
+  Text  : The quick brown fox jumps over the lazy dog.
+  Tokens: 17
+
+============================================================
+  8. Embeddings
+============================================================
+  No obvious embedding model found — trying 'text-embedding-ada-002'
+  (skipped — 401 Client Error: Unauthorized for url: https://llmproxy.uva.nl/v1/embeddings)
+
+============================================================
+  9. Latency Benchmark (streaming)
+============================================================
+  Qwen-2.5-VL                              0.73s  →  'Yes.'
+  mistral-small-3.2                        0.71s  →  'yes'
+  gpt-oss-120b                             1.33s  →  ''  ⚠ empty
+
+  Fastest (non-empty): mistral-small-3.2 (0.71s)
+
+============================================================
+  10. Key Info & Spend
+============================================================
+  Alias     : FGW_ILLC_Tobias_Blanke_9531
+  Spend     : $0.0000
+  Expires   : 2026-07-31T00:00:00+00:00
+  Models    : ['Qwen-2.5-VL', 'mistral-small-3.2', 'gpt-oss-120b', 'default-image']
+  Max budget: None
+  RPM limit : None
+  TPM limit : None
+
+✓ Done.

@@ -1,0 +1,36 @@
+Inspecting model: gpt-oss-120b
+
+=== Non-streaming: full message ===
+HTTP status : 200
+Full message object:
+{
+  "content": "Hello! \ud83d\udc4b How can I assist you today?",
+  "role": "assistant"
+}
+
+Full usage:
+{
+  "completion_tokens": 43,
+  "prompt_tokens": 70,
+  "total_tokens": 113
+}
+
+Extra fields (surf etc.):
+  surf: {'gpu_power': 225.87656408214772, 'compute_time_s': 0.282245}
+
+=== Streaming: every raw delta ===
+HTTP status : 200
+
+[000] finish=None    delta keys=['content', 'role']  delta={'content': 'Hello', 'role': 'assistant'}
+[002] finish=None    delta keys=['content']  delta={'content': '!'}
+[004] finish=None    delta keys=['content']  delta={'content': ' '}
+[006] finish=None    delta keys=['content']  delta={'content': '👋'}
+[008] finish=None    delta keys=['content']  delta={'content': ' How'}
+[010] finish=None    delta keys=['content']  delta={'content': ' can'}
+[012] finish=None    delta keys=['content']  delta={'content': ' I'}
+[014] finish=None    delta keys=['content']  delta={'content': ' help'}
+[016] finish=None    delta keys=['content']  delta={'content': ' you'}
+[018] finish=None    delta keys=['content']  delta={'content': ' today'}
+[020] finish=None    delta keys=['content']  delta={'content': '?'}
+[022] finish='stop'  delta keys=[]  delta={}
+[024] DONE

@@ -1,0 +1,114 @@
+============================================================
+  UvA LLM Proxy — Image Generation & Understanding Demo
+============================================================
+
+============================================================
+  1. Image Generation  [default-image]
+============================================================
+  Prompt : A red double-decker bus driving through a rainy Amsterdam street at dusk, photorealistic
+  Calling https://llmproxy.uva.nl/v1/images/generations ...
+  HTTP status  : 200
+  Latency      : 5.83s
+  Response keys: ['created', 'background', 'data', 'output_format', 'quality', 'size', 'usage']
+  Image saved  : /Users/tblanke/Downloads/oss-uva-models/generated_image.png
+
+============================================================
+  2. Image Understanding — generated image  [Qwen-2.5-VL]
+============================================================
+  Source : local file (generated_image.png)
+
+  ── Question 1 (max_tokens=1024): Describe this image in detail.
+  Latency : 13.37s  |  tokens: 2134  |  finish: stop
+  Answer  :
+    The image depicts a vibrant and iconic red double-decker bus traveling through a wet, urban street, likely in a European city. Here is a detailed description of the scene:
+    
+    ### **Foreground: The Bus**
+    - **Design and Color**: The bus is bright red, a color often associated with public transportation in cities like London. It is a modern double-decker bus, featuring a sleek and streamlined design.
+    - **Details**:
+      - The bus has large, curved front windows, allowing ample visibility for the driver.
+      - The headlights are turned on, and the bus is equipped with a modern LED lighting system, enhancing its visibility in the dimly lit environment.
+      - The rearview mirrors are prominently visible, one on each side, adding to the bus's safety features.
+      - The bus has a digital display at the top front, likely showing route information, though the specifics are not visible.
+      - The bus has a license plate at the front, though the details are not clear.
+      - The windows on both levels of the bus are reflective, showing the interior lighting, which is warm and inviting.
+    - **Condition**: The bus appears to be in excellent condition, suggesting it is well-maintained and part of a modern fleet.
+    
+    ### **Street and Ground**
+    - **Wet Pavement**: The street is wet, indicating recent rainfall. The water reflects the bus's headlights and the surrounding streetlights, adding a glossy and reflective quality to the scene.
+    - **Surface**: The road is paved with cobblestones or a textured surface, typical of older urban areas, which adds to the charm and character of the setting.
+    - **Lane Markings**: White lines are visible on the road, indicating lanes and traffic direction.
+    
+    ### **Background: Urban Environment**
+    - **Architecture**: The buildings flanking the street are characteristic of a historic urban area. They are multi-story structures with classic European architectural details:
+      - The buildings are primarily brick or stone, with large windows.
+      - Some windows are illuminated, suggesting it is either dusk or a rainy day where indoor lighting is necessary.
+      - The lighting from the windows creates a warm, inviting glow that contrasts with the cooler tones of the street and sky.
+    - **People**: A few individuals are visible on the sidewalks, walking along the street. They appear to be dressed for cooler weather, possibly due to the rain.
+    - **Streetlights and Lamp posts**: Tall lamp posts line the street, with warm, yellowish lights illuminating the area. The lighting creates a cozy, almost cinematic atmosphere.
+    - **Trees**: On the left side of the image, a tree with bare branches is visible, indicating it might be late autumn or winter. This adds a touch of nature to the otherwise urban scene.
+    
+    ### **Lighting and Atmosphere**
+    - **Time of Day**: The lighting suggests it is either early morning, late afternoon, or evening, as the sky is overcast with a soft, diffused light. The warm glow from the buildings and streetlights contrasts with the cool, wet tones of the street, creating a dynamic and visually engaging scene.
+    - **Weather**: The rain has left the street glistening, and the overall ambiance is moody and atmospheric, typical of a rainy urban day.
+    
+    ### **Overall Impression**
+    The image captures a quintessential urban moment, blending modern transportation with classic architecture. The vibrant red bus stands out against the muted tones of the wet street and the historic buildings, creating a striking visual contrast. The scene exudes a sense of movement and life, characteristic of a bustling city, while the rain and lighting add a touch of romance and drama.
+
+  ── Question 2 (max_tokens=256): What is the main subject of this image?
+  Latency : 2.65s  |  tokens: 1484  |  finish: stop
+  Answer  :
+    The main subject of the image is a red double-decker bus. The bus is prominently displayed in the center of the frame, driving down a wet street in what appears to be an urban setting. The bus's vibrant red color stands out against the subdued tones of the rainy environment, making it the focal point of the image. The reflective wet pavement and the surrounding buildings add to the scene's atmospheric and urban vibe.
+
+  ── Question 3 (max_tokens=512): What time of day does this image depict, and what visual cues support that?
+  Latency : 6.73s  |  tokens: 1762  |  finish: stop
+  Answer  :
+    The image depicts a time of day that is likely evening or early night. Here are the visual cues that support this assessment:
+    
+    1. **Lighting and Shadows**:
+       - The lighting is soft and diffused, suggesting that the sun is either setting or has already set.
+       - The reflections on the wet road indicate artificial lighting from street lamps and the bus's headlights, which are prominent in the scene.
+    
+    2. **Sky Color**:
+       - The sky appears to be a muted, cool tone, which is typical during twilight or early evening. The absence of bright or warm sunlight suggests it is not midday.
+    
+    3. **Street and Building Lighting**:
+       - The street lamps are turned on, and their warm glow contrasts with the cool tones of the sky, indicating it is dark enough for artificial lighting to be necessary.
+       - The windows of the buildings along the street are illuminated, suggesting that it is evening when indoor lighting is common.
+    
+    4. **Wet Road Surface**:
+       - The road is wet, reflecting the lights and creating a glossy appearance. This could be due to recent rain, which is more common in the evening or at night in many climates.
+    
+    5. **Bus Headlights**:
+       - The bus headlights are turned on, which is typical for driving in low-light conditions, further supporting the idea that it is evening or night.
+    
+    6. **Overall Ambiance**:
+       - The overall ambiance of the image, with a blend of artificial and soft natural light, suggests a transition from day to night, likely in the evening.
+    
+    In summary, the combination of artificial lighting, the color of the sky, the wet road, and the bus headlights all point to the image being taken in the evening or early night.
+
+============================================================
+  3. External Image Sanity Check  [Qwen-2.5-VL]
+============================================================
+  Question : What do you see in this image? Describe the objects and colours.
+
+  Downloading : https://picsum.photos/id/10/400/300
+  Downloaded  : 17,665 bytes  (image/jpeg)
+  Latency : 5.75s  |  tokens: 543  |  finish: stop
+  Answer  :
+    This image depicts a scenic view with the following elements:
+    
+    ### **Objects and Elements:**
+    1. **Forest/Trees**: The foreground is dominated by a dense cluster of trees, likely evergreens such as pines or firs. The trees appear lush and green, creating a natural, forested foreground.
+    2. **Body of Water**: In the middle ground, there is a large, calm body of water, possibly an ocean or a large lake. It stretches across the width of the image and reflects a deep blue color.
+    3. **Horizon**: The horizon is visible, separating the water from the sky. It is relatively flat and distant, suggesting it could be an expansive view of the ocean or lake.
+    4. **Distant Landscape**: On the far horizon, there are faint outlines of land or mountains, adding depth to the image. They are dark and low-lying, contrasting with the brighter sky.
+    
+    ### **Colours:**
+    - **Green**: The trees in the foreground are a rich, dark green, creating a sense of density and vitality.
+    - **Blue**: The body of water reflects a deep, vibrant blue, creating a striking contrast with the green of the trees. The sky above is a lighter shade of blue, transitioning smoothly from the water to the horizon.
+    - **Neutral/Dark Tones**: The distant land or mountain range appears dark, possibly due to the distance and the lighting conditions, adding depth and mystery to the scene.
+    
+    ### **Overall Atmosphere:**
+    The image conveys a serene and natural environment, emphasizing the beauty of nature with its vivid contrasts and calm, expansive elements. The combination of green forest, deep blue water, and the clear sky evokes a sense of tranquility and untouched wilderness.
+
+✓ Done.

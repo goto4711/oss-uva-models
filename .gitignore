@@ -1,0 +1,55 @@
+# ── Environment & secrets ─────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Benchmark outputs ─────────────────────────────────────────────────────────
+results_*.csv
+benchmark_*.log
+
+# ── Generated images ──────────────────────────────────────────────────────────
+generated_image.png
+*.png
+*.jpg
+*.jpeg
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+Icon?
+
+# ── macOS Finder sidebar tags ─────────────────────────────────────────────────
+.tags
+
+# ── IDEs ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Jupyter (if used) ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
